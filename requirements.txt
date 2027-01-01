@@ -1,0 +1,6 @@
+# Librerie Python di simulatore e twin. Versioni fissate: uguali su tutti i portatili.
+paho-mqtt==2.2.0          # client MQTT
+psycopg[binary]==3.3.11   # collegamento a Postgres
+python-dotenv==1.2.5      # legge il file .env
+pytest==9.2.0             # test
+tzdata==2026.6            # fusi orari (su Windows non sono nel sistema)
