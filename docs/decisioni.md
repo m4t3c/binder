@@ -37,3 +37,13 @@ Per ogni scelta: cosa abbiamo deciso, perché e cosa abbiamo scartato.
 - **Scelta**: i bidoni simulati si riempiono più in fretta, ma usano l'ora vera.
 - **Perché**: bidoni veri e simulati possono stare insieme nella demo.
 - **Scartato**: accelerare l'orologio, perché i due gruppi avrebbero orari diversi.
+
+### Zona e bidoni di prova
+- **Scelta**: centro storico di Modena, 2 bidoni fisici e 20 simulati, di tre tipi (plastica, carta, vetro). I due fisici sono entrambi di plastica.
+- **Perché**: i bidoni sono vicini, quindi l'alternativa si raggiunge a piedi, e i due fisici possono proporsi a vicenda nella demo.
+- **Da dire all'orale**: le posizioni sono punti di vie reali, non cassonetti veri.
+
+### L'app legge solo una vista
+- **Scelta**: la chiave pubblica può leggere `map_bins` e nient'altro.
+- **Perché**: la chiave sta nell'app, quindi chiunque può vederla. Dettagli in `docs/database.md`.
+- **Scartato**: dare all'app l'accesso in lettura alle tabelle, che mostrerebbe più del necessario.

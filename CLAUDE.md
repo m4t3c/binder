@@ -292,6 +292,6 @@ Note: l'`anon_id` non è un segreto, serve solo a distinguere i dispositivi; usa
 - Quale VM usare da M2 per broker, twin e OSRM (in M1 gira tutto in locale).
 - Come proteggere la vista del comune (anche solo una password semplice per la demo).
 - Metodo di anomaly detection e modello di previsione.
-- Quanti bidoni simulati e che profili di utilizzo (giorno/notte, feriale/festivo, zona).
+- Profili di utilizzo dei 20 bidoni simulati (giorno/notte, feriale/festivo, zona).
 - Toolchain del firmware (PlatformIO o Arduino IDE).
 - Data esatta dell'esame.
