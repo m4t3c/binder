@@ -226,3 +226,6 @@ __marimo__/
 # Node e PlatformIO
 node_modules/
 .pio/
+
+# File locali della CLI di Supabase
+supabase/.temp/
