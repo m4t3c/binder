@@ -57,3 +57,14 @@ Per ogni scelta: cosa abbiamo deciso, perché e cosa abbiamo scartato.
 - **Scelta**: twin e servizi si collegano al "session pooler" di Supabase, un intermediario che gestisce le connessioni.
 - **Perché**: l'indirizzo diretto del database non era raggiungibile dalla nostra rete.
 - **Attenzione**: il pooler ignora il fuso orario indicato nel collegamento. Va impostato subito dopo con `set time zone 'Europe/Rome'`.
+
+### Com'è fatto il simulatore
+- **Scelta**: un solo programma con un oggetto per bidone. La logica (`bidone.py`) è separata da MQTT e tastiera (`main.py`). Valori iniziali: circa 10 minuti per riempirsi, una lettura ogni 10 secondi, svuotamento dopo 2 minuti al 100%.
+- **Perché**: la logica si prova senza broker, e in una demo si vede tutto il ciclo.
+- **Semplificazioni da dire all'orale**: velocità, batteria, rssi e distanze sono inventati; i bidoni simulati ricevono i comandi in ogni momento, mentre quelli veri solo subito dopo un invio. Mancano ancora giorno e notte, ribaltamento e coperchio aperto.
+- **Scartato**: un processo per bidone, pesante da avviare.
+
+### Millisecondi nell'orario delle letture
+- **Scelta**: `ts` delle letture ha i millisecondi, es. `2027-01-02T15:30:00.250+01:00`.
+- **Perché**: nel database la chiave è bidone + orario. Provando il simulatore, un bidone ha inviato due letture nello stesso secondo: una sarebbe andata persa.
+- **Scartato**: cambiare la chiave della tabella, che è già online.

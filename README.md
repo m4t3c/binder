@@ -40,6 +40,22 @@ Per vedere tutti i messaggi che passano sul broker:
 mosquitto_sub -h 127.0.0.1 -t 'binder/#' -v
 ```
 
+## Simulare i bidoni
+
+Con il broker avviato, in un altro terminale:
+```bash
+source .venv/bin/activate
+python simulator/main.py
+```
+Simula 22 bidoni che si riempiono in circa 10 minuti e poi vengono svuotati. Il terminale mostra LED e schermo quando cambiano; tutte le letture si vedono con `mosquitto_sub`, come sopra.
+
+Mentre gira si possono scrivere dei comandi: `1 95` porta il bidone 1 al 95%, `1,2,3 95` fa lo stesso su più bidoni, poi ci sono `1 svuota`, `1 guasto` e `1 ripara`. Con `--escludi 1 2` non simula i bidoni veri; le altre opzioni si vedono con `--help`.
+
+Per i test automatici, che non hanno bisogno del broker:
+```bash
+python -m pytest
+```
+
 ## Documentazione
 
 - [Piano di M0 e M1](docs/piano-m0-m1.md)
