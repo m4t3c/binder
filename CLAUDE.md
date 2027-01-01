@@ -119,7 +119,7 @@ Comandi: **imposta intervallo**, **imposta testo schermo**, **leggi adesso**. Po
 
 ### Twin dei bidoni (il cuore del progetto)
 
-Ogni twin: riceve le letture, mantiene lo stato, calcola la **previsione dell'ora di pieno**, e **interroga i twin vicini** per trovare l'**alternativa**: il bidone libero più vicino **dello stesso tipo**. Il risultato è scritto nel DB come "alternativa consigliata" e inviato al bidone come testo. Il dialogo tra twin è il punto che il prof vuole vedere: tienilo visibile e spiegabile (ad esempio come messaggi MQTT tra twin, oppure come chiamate tra oggetti con log leggibile). Il meccanismo preciso è da decidere insieme.
+Ogni twin: riceve le letture, mantiene lo stato, calcola la **previsione dell'ora di pieno**, e **interroga i twin vicini** per trovare l'**alternativa**: il bidone libero più vicino **dello stesso tipo**. Il risultato è scritto nel DB come "alternativa consigliata" e inviato al bidone come testo. Il dialogo tra twin è il punto che il prof vuole vedere: tienilo visibile e spiegabile (ad esempio come messaggi MQTT tra twin, oppure come chiamate tra oggetti con log leggibile). **Deciso (01/01)**: messaggi MQTT tra twin, vedi `docs/decisioni.md`.
 
 **Bilanciamento predittivo**: il bidone resta sempre usabile; il twin concorda in anticipo l'alternativa e la rende nota prima che serva.
 
@@ -169,7 +169,7 @@ Priorità **proposte** da Claude in base alle note del progetto; il gruppo le co
 | Milestone | Data | Obiettivo |
 |---|---|---|
 | M0 | 23/12 | Schema DB e formato del pacchetto LoRa fissati |
-| M1 | 03/01 | Software completo con bidoni simulati |
+| M1 | 03/01 | Flusso Must completo con bidoni simulati (gli Should software entro M3) |
 | M2 | 10/01 | Un bidone reale comunica via LoRa fino al DB |
 | M3 | 20/01 | Congelamento delle funzioni |
 | M4 | 25/01 | Demo completa |
@@ -289,9 +289,8 @@ Note: l'`anon_id` non è un segreto, serve solo a distinguere i dispositivi; usa
 
 ## 13. Aperto, da decidere con il gruppo
 
-- Dove far girare broker, twin e OSRM sulla VM (e quale VM).
+- Quale VM usare da M2 per broker, twin e OSRM (in M1 gira tutto in locale).
 - Come proteggere la vista del comune (anche solo una password semplice per la demo).
-- Meccanismo preciso del dialogo tra twin (MQTT tra twin o altro).
 - Metodo di anomaly detection e modello di previsione.
 - Quanti bidoni simulati e che profili di utilizzo (giorno/notte, feriale/festivo, zona).
 - Toolchain del firmware (PlatformIO o Arduino IDE).
