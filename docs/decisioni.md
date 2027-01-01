@@ -47,3 +47,13 @@ Per ogni scelta: cosa abbiamo deciso, perché e cosa abbiamo scartato.
 - **Scelta**: la chiave pubblica può leggere `map_bins` e nient'altro.
 - **Perché**: la chiave sta nell'app, quindi chiunque può vederla. Dettagli in `docs/database.md`.
 - **Scartato**: dare all'app l'accesso in lettura alle tabelle, che mostrerebbe più del necessario.
+
+### Python 3.14 uguale per tutti
+- **Scelta**: Python 3.14, con le versioni delle librerie fissate in `requirements.txt`.
+- **Perché**: OR-Tools, che servirà per il giro, ha una versione stabile per la 3.14. L'abbiamo provata su un piccolo esempio, insieme a scikit-learn.
+- **Scartato**: Python 3.15, per cui OR-Tools è disponibile solo in versione preliminare e con i moduli organizzati diversamente.
+
+### Collegamento al database tramite pooler
+- **Scelta**: twin e servizi si collegano al "session pooler" di Supabase, un intermediario che gestisce le connessioni.
+- **Perché**: l'indirizzo diretto del database non era raggiungibile dalla nostra rete.
+- **Attenzione**: il pooler ignora il fuso orario indicato nel collegamento. Va impostato subito dopo con `set time zone 'Europe/Rome'`.
