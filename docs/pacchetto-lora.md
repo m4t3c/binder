@@ -91,14 +91,14 @@ Il bidone non conferma i comandi: il twin ripete il testo a ogni lettura finché
 | `binder/twins/<id>/ask` | Twin che cerca un'alternativa | Twin `<id>` |
 | `binder/twins/<id>/reply` | Twin interrogato | Twin `<id>`, che aveva chiesto |
 
-Gli orari sono in ora italiana con lo scarto. `ts` è il momento in cui il gateway riceve il pacchetto, perché il bidone non ha un orologio affidabile.
+Gli orari sono in ora italiana con lo scarto. `ts` è il momento in cui il gateway riceve il pacchetto, perché il bidone non ha un orologio affidabile. Nelle letture ha i millisecondi: nel database la chiave è bidone + orario, e due letture nello stesso secondo (es. una periodica e una su richiesta) altrimenti si scontrerebbero.
 
 **Lettura**
 
 ```json
 {
   "bin_id": 7,
-  "ts": "2027-01-02T15:30:00+01:00",
+  "ts": "2027-01-02T15:30:00.250+01:00",
   "seq": 1234,
   "evt": "periodica",
   "fill_pct": 74,
