@@ -229,3 +229,6 @@ node_modules/
 
 # File locali della CLI di Supabase
 supabase/.temp/
+
+# Preferenze personali di VS Code
+.vscode/
