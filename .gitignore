@@ -14,7 +14,7 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
+# lib/ tolta: nasconderebbe app/src/lib e le lib/ del firmware
 lib64/
 parts/
 sdist/
@@ -151,6 +151,7 @@ activemq-data/
 
 # Environments
 .env
+.env.local
 .envrc
 .venv
 env/
@@ -221,3 +222,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node e PlatformIO
+node_modules/
+.pio/
+
+# File locali della CLI di Supabase
+supabase/.temp/
