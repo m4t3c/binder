@@ -1,6 +1,6 @@
 # Formato dei messaggi: LoRa e MQTT
 
-> **Stato: bozza da rivedere insieme.** Diventa definitiva con il merge della PR di M0.
+> **Stato**: approvato dal gruppo il 01/01/2027.
 
 ```
 bidone ──LoRa, binario──► gateway ──MQTT, JSON──► broker ──► twin
